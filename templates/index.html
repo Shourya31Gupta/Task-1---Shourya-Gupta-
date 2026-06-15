@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker | Cybersecurity Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header__badge">CYBERSECURITY TOOL</div>
+            <h1 class="header__title">Password Strength Checker</h1>
+            <p class="header__subtitle">
+                Evaluate password security with entropy analysis, pattern detection,
+                and risk-based scoring. Passwords are analyzed locally and never stored.
+            </p>
+        </header>
+
+        <main class="main">
+            <section class="card input-card">
+                <label class="input-label" for="password">Enter Password</label>
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="password"
+                        class="input-field"
+                        placeholder="Type a password to analyze..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        maxlength="256"
+                    >
+                    <button type="button" id="toggle-visibility" class="btn btn--ghost" title="Show/hide password">
+                        Show
+                    </button>
+                </div>
+                <div class="input-actions">
+                    <button type="button" id="analyze-btn" class="btn btn--primary">
+                        Analyze Password
+                    </button>
+                    <button type="button" id="clear-btn" class="btn btn--secondary">
+                        Clear
+                    </button>
+                </div>
+                <p class="input-hint">
+                    Analysis runs on your machine via localhost. No passwords are sent to external servers.
+                </p>
+            </section>
+
+            <div id="error-message" class="error-message hidden" role="alert"></div>
+
+            <section id="results" class="results hidden">
+                <div class="results-grid">
+                    <div class="card score-card">
+                        <h2 class="card__title">Overall Rating</h2>
+                        <div id="rating-badge" class="rating-badge">—</div>
+                        <div class="score-display">
+                            <span id="strength-score" class="score-display__value">0</span>
+                            <span class="score-display__max">/ 10</span>
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-bar__fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="entropy-block">
+                            <span class="entropy-block__label">Entropy</span>
+                            <span id="entropy-value" class="entropy-block__value">0 bits</span>
+                            <span id="entropy-rating" class="entropy-block__badge">—</span>
+                        </div>
+                    </div>
+
+                    <div class="card checks-card">
+                        <h2 class="card__title">Security Checks</h2>
+                        <ul id="checks-list" class="checks-list"></ul>
+                    </div>
+                </div>
+
+                <div class="card recommendations-card">
+                    <h2 class="card__title">Recommendations</h2>
+                    <ul id="recommendations-list" class="recommendations-list"></ul>
+                </div>
+
+                <div class="card report-card">
+                    <div class="report-card__header">
+                        <h2 class="card__title">Full Report</h2>
+                        <button type="button" id="export-btn" class="btn btn--ghost btn--small">
+                            Download Report
+                        </button>
+                    </div>
+                    <pre id="report-text" class="report-text"></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>DecodeLabs Cybersecurity Internship Project &mdash; Localhost only</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
